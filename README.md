@@ -78,7 +78,28 @@ UAP_Bank_Marketing/
 ├── train_models.py
 ├── visualisasi_hasil.py
 └── requirements.txt
-## 8. Identitas Mahasiswa
+```
+
+## 8. Cara Menjalankan Project
+
+1. Clone repository GitHub.
+2. Install library:
+
+   `pip install -r requirements.txt`
+
+3. Jalankan aplikasi:
+
+   `python -m streamlit run app.py`
+
+4. Buka browser melalui `http://localhost:8501`.
+
+## 9. Kesimpulan
+
+Berdasarkan hasil evaluasi, model DNN memperoleh Accuracy, Precision, dan F1-Score lebih tinggi dibandingkan ANN. Sementara itu, ANN memiliki Recall sedikit lebih tinggi.
+
+Kedua model berhasil digunakan untuk memprediksi kemungkinan nasabah berlangganan deposito berjangka.
+
+## Identitas Mahasiswa
 
 - **Nama:** Chelsy Ilovia Rosali Putri
 - **NIM:** 202510370110052
