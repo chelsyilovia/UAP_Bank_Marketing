@@ -78,3 +78,9 @@ UAP_Bank_Marketing/
 ├── train_models.py
 ├── visualisasi_hasil.py
 └── requirements.txt
+## 8. Identitas Mahasiswa
+
+- **Nama:** Chelsy Ilovia Rosali Putri
+- **NIM:** 202510370110052
+- **Kelas:** [Isi Kelas]
+- **Mata Kuliah:** Pembelajaran Mesin
