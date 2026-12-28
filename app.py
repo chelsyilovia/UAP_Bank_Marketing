@@ -122,33 +122,42 @@ with col2:
     )
 
 
-# Grafik perbandingan model
+# Grafik perbandingan 4 model
 st.subheader("Grafik Perbandingan Model")
 
 comparison_data = pd.DataFrame({
-    "ANN (Tuned)": [
-        metrics["ANN"]["accuracy"],
-        metrics["ANN"]["f1_score"],
-        metrics["ANN"]["precision"],
-        metrics["ANN"]["recall"]
+    "ANN Baseline": [
+        baseline["ANN"]["accuracy"] * 100,
+        baseline["ANN"]["f1_score"] * 100,
+        baseline["ANN"]["precision"] * 100,
+        baseline["ANN"]["recall"] * 100
     ],
-    "DNN (Baseline)": [
-        metrics["DNN"]["accuracy"],
-        metrics["DNN"]["f1_score"],
-        metrics["DNN"]["precision"],
-        metrics["DNN"]["recall"]
+    "ANN Tuned": [
+        tuned["ANN"]["test_metrics"]["accuracy"] * 100,
+        tuned["ANN"]["test_metrics"]["f1_score"] * 100,
+        tuned["ANN"]["test_metrics"]["precision"] * 100,
+        tuned["ANN"]["test_metrics"]["recall"] * 100
+    ],
+    "DNN Baseline": [
+        baseline["DNN"]["accuracy"] * 100,
+        baseline["DNN"]["f1_score"] * 100,
+        baseline["DNN"]["precision"] * 100,
+        baseline["DNN"]["recall"] * 100
+    ],
+    "DNN Tuned": [
+        tuned["DNN"]["test_metrics"]["accuracy"] * 100,
+        tuned["DNN"]["test_metrics"]["f1_score"] * 100,
+        tuned["DNN"]["test_metrics"]["precision"] * 100,
+        tuned["DNN"]["test_metrics"]["recall"] * 100
     ]
 }, index=["Accuracy", "F1-Score", "Precision", "Recall"])
 
 st.bar_chart(comparison_data)
 
 st.caption(
-    "Grafik menunjukkan perbandingan performa ANN hasil tuning "
-    "dan DNN menggunakan konfigurasi awal."
+    "Grafik membandingkan performa ANN dan DNN "
+    "sebelum dan sesudah hyperparameter tuning."
 )
-
-st.divider()
-
 
 # Hasil tuning
 st.subheader("Hasil Eksperimen Hyperparameter Tuning")
