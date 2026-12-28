@@ -4,9 +4,11 @@
 
 Project ini bertujuan untuk memprediksi kemungkinan nasabah berlangganan deposito berjangka berdasarkan data kampanye pemasaran bank menggunakan metode Deep Learning.
 
-Dua model yang digunakan dalam project ini adalah:
+Model yang digunakan dalam project ini adalah:
 - Artificial Neural Network (ANN)
 - Deep Neural Network (DNN)
+
+Kedua model diuji menggunakan konfigurasi baseline dan hyperparameter tuning untuk membandingkan performanya.
 
 ## 2. Dataset
 
@@ -18,6 +20,8 @@ Informasi dataset:
 - Target prediksi: `y`
 - Kategori target: `yes` dan `no`
 
+Kolom `duration` tidak digunakan sebagai fitur prediksi untuk menghindari data leakage.
+
 Sumber dataset:  
 https://archive.ics.uci.edu/dataset/222/bank+marketing
 
@@ -28,20 +32,23 @@ https://archive.ics.uci.edu/dataset/222/bank+marketing
 3. Preprocessing data.
 4. Pembagian data training dan testing.
 5. Pembangunan model ANN dan DNN.
-6. Pelatihan kedua model.
-7. Evaluasi dan perbandingan performa model.
-8. Implementasi aplikasi menggunakan Streamlit.
+6. Pelatihan model baseline.
+7. Hyperparameter tuning.
+8. Evaluasi dan perbandingan performa empat model.
+9. Implementasi aplikasi menggunakan Streamlit.
 
 ## 4. Hasil Evaluasi Model
 
-Berikut hasil evaluasi kedua model:
+Berikut hasil evaluasi empat model berdasarkan data testing:
 
-| Metrik | ANN | DNN |
-|---|---:|---:|
-| Accuracy | 80,49% | 81,68% |
-| Precision | 32,59% | 34,36% |
-| Recall | 62,48% | 62,19% |
-| F1-Score | 42,84% | 44,27% |
+| Metrik | ANN Baseline | ANN Tuned | DNN Baseline | DNN Tuned |
+|---|---:|---:|---:|---:|
+| Accuracy | 80,49% | 83,15% | 81,68% | 81,10% |
+| Precision | 32,59% | 36,53% | 34,36% | 33,33% |
+| Recall | 62,48% | 59,74% | 62,19% | 61,53% |
+| F1-Score | 42,84% | 45,34% | 44,27% | 43,24% |
+
+Berdasarkan hasil pengujian, ANN Tuned memperoleh Accuracy dan F1-Score tertinggi dibandingkan ketiga model lainnya.
 
 ## 5. Hasil Pengujian Prediksi
 
@@ -77,30 +84,35 @@ UAP_Bank_Marketing/
 ├── preprocessing.py
 ├── train_models.py
 ├── visualisasi_hasil.py
+├── tuning_models.py
 └── requirements.txt
 ```
 
 ## 8. Cara Menjalankan Project
 
 1. Clone repository GitHub.
-2. Install library:
+2. Install library yang dibutuhkan:
 
    `pip install -r requirements.txt`
 
-3. Jalankan aplikasi:
+3. Jalankan aplikasi Streamlit:
 
    `python -m streamlit run app.py`
 
-4. Buka browser melalui `http://localhost:8501`.
+4. Buka browser melalui alamat:
+
+   `http://localhost:8501`
 
 ## 9. Kesimpulan
 
-Berdasarkan hasil evaluasi, model DNN memperoleh Accuracy, Precision, dan F1-Score lebih tinggi dibandingkan ANN. Sementara itu, ANN memiliki Recall sedikit lebih tinggi.
+Berdasarkan hasil evaluasi, ANN Tuned memberikan performa terbaik dengan Accuracy sebesar 83,15% dan F1-Score sebesar 45,34%.
 
-Kedua model berhasil digunakan untuk memprediksi kemungkinan nasabah berlangganan deposito berjangka.
+Hyperparameter tuning meningkatkan performa ANN dibandingkan model baseline. Sementara itu, model DNN baseline memberikan hasil lebih baik dibandingkan DNN Tuned pada beberapa metrik.
 
-## Identitas Mahasiswa
+Aplikasi Streamlit dibuat untuk menampilkan perbandingan performa model, visualisasi hasil evaluasi, training history, serta melakukan prediksi kemungkinan nasabah berlangganan deposito berjangka.
+
+## 10. Identitas Mahasiswa
 
 - **Nama:** Chelsy Ilovia Rosali Putri
 - **NIM:** 202510370110052
-- **Mata Kuliah:** Pembelajaran Mesin K
+- **Mata Kuliah:** Pembelajaran Mesin
