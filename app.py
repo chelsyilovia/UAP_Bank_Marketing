@@ -16,25 +16,37 @@ st.set_page_config(
 st.markdown("""
 <style>
 .stApp {
-    background-color: #f5f7fb;
+    background-color: #F8FAFC;
+    color: #1E293B;
 }
-.main-title {
-    font-size: 35px;
-    font-weight: bold;
-    color: #173b67;
+
+h1, h2, h3, h4, p, label, span {
+    color: #1E293B;
 }
-.subtitle {
-    color: #64748b;
-    font-size: 16px;
+
+[data-testid="stSidebar"] {
+    background-color: #E2E8F0;
 }
-div.stButton > button {
-    background-color: #2563eb;
-    color: white;
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    padding: 15px;
     border-radius: 10px;
-    border: none;
-    padding: 10px 25px;
-    font-weight: bold;
+    border: 1px solid #CBD5E1;
 }
+
+.stButton > button {
+    background-color: #2563EB;
+    color: white;
+    border-radius: 8px;
+    border: none;
+}
+
+.stButton > button:hover {
+    background-color: #1D4ED8;
+    color: white;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
