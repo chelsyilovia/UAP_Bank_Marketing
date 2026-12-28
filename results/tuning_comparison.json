@@ -1,0 +1,324 @@
+{
+    "baseline": {
+        "ANN": {
+            "accuracy": 0.8049319915957094,
+            "precision": 0.3259368836291913,
+            "recall": 0.6247637051039697,
+            "f1_score": 0.42838626053143225,
+            "confusion_matrix": [
+                [
+                    6618,
+                    1367
+                ],
+                [
+                    397,
+                    661
+                ]
+            ]
+        },
+        "DNN": {
+            "accuracy": 0.8167643481145638,
+            "precision": 0.34360313315926894,
+            "recall": 0.6219281663516069,
+            "f1_score": 0.44265052135889676,
+            "confusion_matrix": [
+                [
+                    6728,
+                    1257
+                ],
+                [
+                    400,
+                    658
+                ]
+            ]
+        }
+    },
+    "tuned": {
+        "ANN": {
+            "best_configuration": {
+                "hidden_layers": [
+                    64,
+                    32,
+                    16
+                ],
+                "dropouts": [
+                    0.3,
+                    0.2,
+                    0.0
+                ],
+                "learning_rate": 0.001
+            },
+            "best_validation_metrics": {
+                "accuracy": 0.8277578103400608,
+                "precision": 0.3637602179836512,
+                "recall": 0.6312056737588653,
+                "f1_score": 0.46153846153846156,
+                "confusion_matrix": [
+                    [
+                        5454,
+                        934
+                    ],
+                    [
+                        312,
+                        534
+                    ]
+                ]
+            },
+            "test_metrics": {
+                "accuracy": 0.8314718566847286,
+                "precision": 0.3653179190751445,
+                "recall": 0.5973534971644613,
+                "f1_score": 0.4533715925394548,
+                "confusion_matrix": [
+                    [
+                        6887,
+                        1098
+                    ],
+                    [
+                        426,
+                        632
+                    ]
+                ]
+            },
+            "model_file": "models/ann_tuned.keras",
+            "candidate_experiments": [
+                {
+                    "configuration": {
+                        "hidden_layers": [
+                            64,
+                            32
+                        ],
+                        "dropouts": [
+                            0.3,
+                            0.0
+                        ],
+                        "learning_rate": 0.001
+                    },
+                    "validation_metrics": {
+                        "accuracy": 0.8072988664639204,
+                        "precision": 0.3308641975308642,
+                        "recall": 0.6335697399527187,
+                        "f1_score": 0.43471208434712083,
+                        "confusion_matrix": [
+                            [
+                                5304,
+                                1084
+                            ],
+                            [
+                                310,
+                                536
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "configuration": {
+                        "hidden_layers": [
+                            128,
+                            64
+                        ],
+                        "dropouts": [
+                            0.3,
+                            0.0
+                        ],
+                        "learning_rate": 0.0005
+                    },
+                    "validation_metrics": {
+                        "accuracy": 0.8048106165330384,
+                        "precision": 0.3240049751243781,
+                        "recall": 0.6158392434988179,
+                        "f1_score": 0.42461287693561534,
+                        "confusion_matrix": [
+                            [
+                                5301,
+                                1087
+                            ],
+                            [
+                                325,
+                                521
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "configuration": {
+                        "hidden_layers": [
+                            64,
+                            32,
+                            16
+                        ],
+                        "dropouts": [
+                            0.3,
+                            0.2,
+                            0.0
+                        ],
+                        "learning_rate": 0.001
+                    },
+                    "validation_metrics": {
+                        "accuracy": 0.8277578103400608,
+                        "precision": 0.3637602179836512,
+                        "recall": 0.6312056737588653,
+                        "f1_score": 0.46153846153846156,
+                        "confusion_matrix": [
+                            [
+                                5454,
+                                934
+                            ],
+                            [
+                                312,
+                                534
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        "DNN": {
+            "best_configuration": {
+                "hidden_layers": [
+                    128,
+                    64,
+                    32,
+                    16
+                ],
+                "dropouts": [
+                    0.3,
+                    0.2,
+                    0.1,
+                    0.0
+                ],
+                "learning_rate": 0.0005
+            },
+            "best_validation_metrics": {
+                "accuracy": 0.8223666021564833,
+                "precision": 0.35737491877842753,
+                "recall": 0.6501182033096927,
+                "f1_score": 0.4612159329140461,
+                "confusion_matrix": [
+                    [
+                        5399,
+                        989
+                    ],
+                    [
+                        296,
+                        550
+                    ]
+                ]
+            },
+            "test_metrics": {
+                "accuracy": 0.811014044011943,
+                "precision": 0.3333333333333333,
+                "recall": 0.6153119092627599,
+                "f1_score": 0.4324144802391232,
+                "confusion_matrix": [
+                    [
+                        6683,
+                        1302
+                    ],
+                    [
+                        407,
+                        651
+                    ]
+                ]
+            },
+            "model_file": "models/dnn_tuned.keras",
+            "candidate_experiments": [
+                {
+                    "configuration": {
+                        "hidden_layers": [
+                            128,
+                            64,
+                            32
+                        ],
+                        "dropouts": [
+                            0.3,
+                            0.2,
+                            0.0
+                        ],
+                        "learning_rate": 0.001
+                    },
+                    "validation_metrics": {
+                        "accuracy": 0.8139341996129389,
+                        "precision": 0.34177215189873417,
+                        "recall": 0.6382978723404256,
+                        "f1_score": 0.4451772464962902,
+                        "confusion_matrix": [
+                            [
+                                5348,
+                                1040
+                            ],
+                            [
+                                306,
+                                540
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "configuration": {
+                        "hidden_layers": [
+                            256,
+                            128,
+                            64
+                        ],
+                        "dropouts": [
+                            0.4,
+                            0.3,
+                            0.0
+                        ],
+                        "learning_rate": 0.0005
+                    },
+                    "validation_metrics": {
+                        "accuracy": 0.8342549073818081,
+                        "precision": 0.3661865049279757,
+                        "recall": 0.5709219858156028,
+                        "f1_score": 0.446189376443418,
+                        "confusion_matrix": [
+                            [
+                                5552,
+                                836
+                            ],
+                            [
+                                363,
+                                483
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "configuration": {
+                        "hidden_layers": [
+                            128,
+                            64,
+                            32,
+                            16
+                        ],
+                        "dropouts": [
+                            0.3,
+                            0.2,
+                            0.1,
+                            0.0
+                        ],
+                        "learning_rate": 0.0005
+                    },
+                    "validation_metrics": {
+                        "accuracy": 0.8223666021564833,
+                        "precision": 0.35737491877842753,
+                        "recall": 0.6501182033096927,
+                        "f1_score": 0.4612159329140461,
+                        "confusion_matrix": [
+                            [
+                                5399,
+                                989
+                            ],
+                            [
+                                296,
+                                550
+                            ]
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}
