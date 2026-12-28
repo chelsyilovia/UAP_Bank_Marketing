@@ -1,10 +1,10 @@
-
 import streamlit as st
 import tensorflow as tf
 import numpy as np
 import joblib
 import json
 import pandas as pd
+import matplotlib.pyplot as plt
 
 st.set_page_config(
     page_title="Bank Marketing Prediction",
@@ -47,6 +47,17 @@ h1, h2, h3, h4, p, label, span {
     color: white;
 }
 
+.main-title {
+    font-size: 35px;
+    font-weight: bold;
+    color: #173B67;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #64748B;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -56,7 +67,7 @@ h1, h2, h3, h4, p, label, span {
 def load_models():
 
     ann = tf.keras.models.load_model("models/ann_tuned.keras")
-    dnn = tf.keras.models.load_model("models/dnn.keras")
+    dnn = tf.keras.models.load_model("models/dnn_tuned.keras")
 
     preprocessor = joblib.load("processed/preprocessor.pkl")
 
@@ -66,7 +77,7 @@ def load_models():
     with open("results/ann_tuned_history.json", "r") as file:
         ann_history = json.load(file)
 
-    with open("results/dnn_history.json", "r") as file:
+    with open("results/dnn_tuned_history.json", "r") as file:
         dnn_history = json.load(file)
 
     baseline = tuning_data["baseline"]
@@ -74,7 +85,7 @@ def load_models():
 
     metrics = {
         "ANN": tuned["ANN"]["test_metrics"],
-        "DNN": baseline["DNN"]
+        "DNN": tuned["DNN"]["test_metrics"]
     }
 
     return (
@@ -117,7 +128,7 @@ with col1:
 
 with col2:
     st.metric(
-        "DNN Accuracy (Baseline)",
+        "DNN Accuracy (Tuned)",
         f"{metrics['DNN']['accuracy'] * 100:.2f}%"
     )
 
@@ -152,7 +163,7 @@ comparison_data = pd.DataFrame({
     ]
 }, index=["Accuracy", "F1-Score", "Precision", "Recall"])
 
-st.bar_chart(comparison_data)
+st.bar_chart(comparison_data, stack=False)
 
 st.caption(
     "Grafik membandingkan performa ANN dan DNN "
@@ -191,7 +202,7 @@ tuning_table = pd.DataFrame({
 
 st.dataframe(
     tuning_table.round(2),
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -199,14 +210,15 @@ st.dataframe(
 st.subheader("Analisis Hasil Tuning")
 
 st.write(
-    "Hasil eksperimen menunjukkan bahwa tuning meningkatkan "
-    "Accuracy ANN dari 80,49% menjadi 83,15%. "
-    "F1-Score juga meningkat dari 42,84% menjadi 45,34%."
+    "Konfigurasi dipilih berdasarkan F1-Score data validasi. "
+    "Pada data testing, tuning meningkatkan Accuracy dan F1-Score ANN, "
+    "tetapi Recall-nya turun. Pada DNN, Accuracy dan F1-Score sedikit turun."
 )
 
 st.write(
-    "Pada DNN, tuning belum meningkatkan performa pada data testing. "
-    "Oleh karena itu, konfigurasi DNN awal tetap digunakan."
+    "Jika semua nasabah ditebak tidak berlangganan, Accuracy mencapai 88,30%, "
+    "tetapi tidak ada calon pelanggan yang ditemukan. Karena itu, "
+    "Precision, Recall, dan F1-Score juga perlu diperhatikan."
 )
 
 st.divider()
@@ -228,10 +240,10 @@ with col1:
         columns=["Prediksi Tidak", "Prediksi Ya"]
     )
 
-    st.dataframe(ann_df, use_container_width=True)
+    st.dataframe(ann_df, width="stretch")
 
 with col2:
-    st.write("Confusion Matrix DNN (Baseline)")
+    st.write("Confusion Matrix DNN (Tuned)")
 
     dnn_cm = np.array(metrics["DNN"]["confusion_matrix"])
 
@@ -241,7 +253,7 @@ with col2:
         columns=["Prediksi Tidak", "Prediksi Ya"]
     )
 
-    st.dataframe(dnn_df, use_container_width=True)
+    st.dataframe(dnn_df, width="stretch")
 
 st.divider()
 
@@ -254,30 +266,27 @@ tab1, tab2 = st.tabs([
     "Training Loss"
 ])
 
+def plot_history(key, label):
+    fig, ax = plt.subplots(figsize=(10, 4))
+    for name, history in [("ANN Tuned", ann_history), ("DNN Tuned", dnn_history)]:
+        epochs = range(1, len(history[key]) + 1)
+        ax.plot(epochs, history[key], label=f"{name} Training")
+        ax.plot(epochs, history[f"val_{key}"], "--", label=f"{name} Validation")
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel(label)
+    ax.legend()
+    ax.grid(alpha=0.3)
+    st.pyplot(fig)
+    plt.close(fig)
+
+
 with tab1:
     st.write("Perbandingan Accuracy ANN dan DNN")
-
-    accuracy_history = pd.DataFrame({
-        "ANN Tuned Training": pd.Series(ann_history["accuracy"]),
-        "ANN Tuned Validation": pd.Series(ann_history["val_accuracy"]),
-        "DNN Baseline Training": pd.Series(dnn_history["accuracy"]),
-        "DNN Baseline Validation": pd.Series(dnn_history["val_accuracy"])
-    })
-
-    st.line_chart(accuracy_history)
+    plot_history("accuracy", "Accuracy")
 
 with tab2:
     st.write("Perbandingan Loss ANN dan DNN")
-
-    loss_history = pd.DataFrame({
-        "ANN Tuned Training": pd.Series(ann_history["loss"]),
-        "ANN Tuned Validation": pd.Series(ann_history["val_loss"]),
-        "DNN Baseline Training": pd.Series(dnn_history["loss"]),
-        "DNN Baseline Validation": pd.Series(dnn_history["val_loss"])
-    })
-
-    st.line_chart(loss_history)
-
+    plot_history("loss", "Loss")
 st.divider()
 
 
@@ -291,7 +300,7 @@ st.write(
 
 model_choice = st.selectbox(
     "Pilih Model Deep Learning",
-    ["ANN (Tuned)", "DNN (Baseline)"]
+    ["ANN (Tuned)", "DNN (Tuned)"]
 )
 
 col1, col2, col3 = st.columns(3)
@@ -351,7 +360,7 @@ with col3:
     )
 
     pdays = st.number_input(
-        "Hari Sejak Kontak Sebelumnya", value=-1
+        "Hari Sejak Kontak Sebelumnya", min_value=-1, value=-1
     )
 
     previous = st.number_input(
@@ -365,7 +374,7 @@ with col3:
 
 
 # Proses prediksi
-if st.button("Prediksi Sekarang", use_container_width=True):
+if st.button("Prediksi Sekarang", width="stretch"):
 
     input_data = pd.DataFrame([{
         "age": age,
@@ -402,7 +411,7 @@ if st.button("Prediksi Sekarang", use_container_width=True):
     probability = float(prediction) * 100
 
     st.metric(
-        "Probabilitas Berlangganan",
+        "Skor Model (Berlangganan)",
         f"{probability:.2f}%"
     )
 
@@ -415,7 +424,8 @@ if st.button("Prediksi Sekarang", use_container_width=True):
 
     st.caption(
         f"Prediksi menggunakan model {model_choice}. "
-        "Hasil merupakan estimasi berdasarkan model, bukan jaminan."
+        "Hasil merupakan estimasi berdasarkan model, bukan jaminan. "
+        "Skor belum dikalibrasi sebagai probabilitas."
     )
 
 

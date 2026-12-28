@@ -50,7 +50,7 @@ numeric_features = X.select_dtypes(
 ).columns.tolist()
 
 categorical_features = X.select_dtypes(
-    include=["object", "str"]
+    exclude="number"
 ).columns.tolist()
 
 print("\nKolom numerik:")
