@@ -1,32 +1,40 @@
 # Prediksi Keberhasilan Kampanye Pemasaran Bank Menggunakan Deep Learning
 
-## Deskripsi Project
-Project ini dibuat untuk memprediksi kemungkinan nasabah berlangganan deposito berjangka berdasarkan data kampanye pemasaran bank menggunakan metode Deep Learning.
+## 1. Deskripsi Project
 
-Model yang digunakan:
+Project ini bertujuan untuk memprediksi kemungkinan nasabah berlangganan deposito berjangka berdasarkan data kampanye pemasaran bank menggunakan metode Deep Learning.
+
+Dua model yang digunakan dalam project ini adalah:
 - Artificial Neural Network (ANN)
 - Deep Neural Network (DNN)
 
-## Dataset
-Dataset yang digunakan adalah Bank Marketing Dataset dari UCI Machine Learning Repository.
+## 2. Dataset
 
+Dataset yang digunakan adalah **Bank Marketing Dataset** dari UCI Machine Learning Repository.
+
+Informasi dataset:
 - Jumlah data: 45.211 baris
 - Jumlah kolom: 17
 - Target prediksi: `y`
-- Kategori target: Yes dan No
+- Kategori target: `yes` dan `no`
 
-Sumber dataset:
+Sumber dataset:  
 https://archive.ics.uci.edu/dataset/222/bank+marketing
 
-## Metode
-1. Pemeriksaan dan analisis dataset.
-2. Preprocessing data.
-3. Pembagian data training dan testing.
-4. Pelatihan model ANN dan DNN.
-5. Evaluasi performa model.
-6. Implementasi aplikasi menggunakan Streamlit.
+## 3. Tahapan Pengerjaan
 
-## Hasil Evaluasi Model
+1. Pemeriksaan dataset.
+2. Analisis dan visualisasi data.
+3. Preprocessing data.
+4. Pembagian data training dan testing.
+5. Pembangunan model ANN dan DNN.
+6. Pelatihan kedua model.
+7. Evaluasi dan perbandingan performa model.
+8. Implementasi aplikasi menggunakan Streamlit.
+
+## 4. Hasil Evaluasi Model
+
+Berikut hasil evaluasi kedua model:
 
 | Metrik | ANN | DNN |
 |---|---:|---:|
@@ -35,34 +43,38 @@ https://archive.ics.uci.edu/dataset/222/bank+marketing
 | Recall | 62,48% | 62,19% |
 | F1-Score | 42,84% | 44,27% |
 
-## Hasil Pengujian Prediksi
-Pengujian dilakukan menggunakan data nasabah yang sama.
+## 5. Hasil Pengujian Prediksi
 
-- ANN: probabilitas berlangganan 76,75%.
-- DNN: probabilitas berlangganan 60,51%.
-- Kedua model memprediksi nasabah berlangganan deposito.
+Pengujian dilakukan menggunakan data nasabah yang sama pada kedua model.
 
-## Teknologi
+- ANN menghasilkan probabilitas berlangganan sebesar 76,75%.
+- DNN menghasilkan probabilitas berlangganan sebesar 60,51%.
+- Kedua model memprediksi nasabah berpotensi berlangganan deposito.
+
+## 6. Teknologi yang Digunakan
+
 - Python
 - TensorFlow
+- Streamlit
 - Pandas
 - NumPy
 - Scikit-learn
-- Streamlit
+- Joblib
 - Matplotlib
 
-## Cara Menjalankan Project
+## 7. Struktur Project
 
-1. Clone repository.
-2. Install library:
-   `pip install -r requirements.txt`
-3. Jalankan aplikasi:
-   `python -m streamlit run app.py`
-
-## Kesimpulan
-Model DNN memperoleh Accuracy dan F1-Score lebih tinggi dibandingkan ANN pada pengujian ini. Sementara itu, ANN memiliki Recall sedikit lebih tinggi. Kedua model dapat digunakan untuk memprediksi kemungkinan nasabah berlangganan deposito.
-
-## Identitas
-Nama:Chelsy Ilovia Rosali Putri  
-NIM: 202510370110052 
-Mata Kuliah: Pembelajaran Mesin K
+```text
+UAP_Bank_Marketing/
+├── Dataset/
+├── models/
+├── processed/
+├── results/
+├── README.md
+├── app.py
+├── analisis_data.py
+├── cek_dataset.py
+├── preprocessing.py
+├── train_models.py
+├── visualisasi_hasil.py
+└── requirements.txt
