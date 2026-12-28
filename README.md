@@ -103,5 +103,4 @@ Kedua model berhasil digunakan untuk memprediksi kemungkinan nasabah berlanggana
 
 - **Nama:** Chelsy Ilovia Rosali Putri
 - **NIM:** 202510370110052
-- **Kelas:** [Isi Kelas]
-- **Mata Kuliah:** Pembelajaran Mesin
+- **Mata Kuliah:** Pembelajaran Mesin K
