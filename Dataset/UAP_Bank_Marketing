@@ -1,0 +1,24 @@
+
+import pandas as pd
+
+# Membaca dataset
+data = pd.read_csv(
+    "Dataset/bank-full.csv",
+    sep=";"
+)
+
+# Menampilkan informasi dataset
+print("UKURAN DATASET")
+print(data.shape)
+
+print("\n5 DATA PERTAMA")
+print(data.head())
+
+print("\nDAFTAR KOLOM")
+print(data.columns.tolist())
+
+print("\nINFORMASI DATASET")
+print(data.info())
+
+print("\nJUMLAH DATA KOSONG")
+print(data.isnull().sum())
